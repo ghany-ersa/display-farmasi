@@ -4,6 +4,8 @@ const NAMA = [
   'RINA WULANDARI, NN', 'SLAMET RIYADI', 'An. KEISHA PUTRI', 'AGUS SETIAWAN', 'SRI WAHYUNI NINGSIH', 'JOKO PRASETYO',
   'FATIMAH AZ ZAHRA', 'HENDRA GUNAWAN', 'YULI ASTUTIK', 'By. NY SITI ROHMAH', 'BAMBANG SUPRIYANTO', 'LAILATUL FITRIYAH',
 ];
+// Semua pasien tiruan memakai nomor ini, supaya pesan WhatsApp saat uji coba tidak sampai ke orang lain.
+const NO_HP = '6282164028264';
 // Isi kolom dipanggil_pada.
 const MENUNGGU = 0;
 const DIPANGGIL = 1;
@@ -21,6 +23,7 @@ export function buatAntrianTiruan() {
       id: ++idTerakhir,
       nomor: `${AWALAN[tipe]}-${String(urut).padStart(3, '0')}`,
       nama: NAMA[idTerakhir % NAMA.length],
+      no_hp: NO_HP,
       tipe,
       dipanggil_pada: MENUNGGU,
     });
