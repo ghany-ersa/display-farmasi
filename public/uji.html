@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji Suara Display Farmasi</title>
+  <link rel="icon" href="/brand/favicon.png">
+  <style>
+    body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 18px/1.5 system-ui, sans-serif; color: #0d2433; }
+    h2 { margin: 2rem 0 .5rem; font-size: 1.2rem; }
+    button { margin: 0 .4rem .5rem 0; padding: .6rem 1rem; font: inherit; border: 0; background: #004068; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Uji Suara Display Farmasi</h1>
+  <h2>Suara di perangkat ini</h2>
+  <p id="suara">Memeriksa…</p>
+  <button id="coba">Coba suara</button>
+
+  <script type="module">
+    import { chime, indonesianVoice, speak } from './sound.js';
+    import { callSentence } from './text.js';
+    const el = (id) => document.getElementById(id);
+
+    const voice = await indonesianVoice();
+    el('suara').textContent = voice
+      ? `Ditemukan: ${voice.name}${voice.localService ? ' (terpasang di komputer)' : ' (butuh internet)'}`
+      : 'Tidak ada suara bahasa Indonesia. Pasang paket suara Indonesia di pengaturan sistem.';
+    el('coba').onclick = async () => {
+      await chime();
+      await speak(callSentence({ nomor: 'R-012', nama: 'SITI AMINAH, NY', tipe: 'racikan' }))
+        .catch((error) => { el('suara').textContent = error.message; });
+    };
+  </script>
+</body>
+</html>

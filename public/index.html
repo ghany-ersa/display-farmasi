@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antrian Farmasi</title>
+  <link rel="icon" href="/brand/favicon.png">
+  <link rel="stylesheet" href="/display.css">
+</head>
+<body>
+  <header>
+    <i class="sinar"></i>
+    <img src="/brand/logo.png" alt="">
+    <h1>Antrian Farmasi</h1>
+    <p id="status" hidden>Menyambung ulang…</p>
+    <time id="jam"></time>
+  </header>
+  <main>
+    <section data-tipe="racikan">
+      <h2>Obat Racikan</h2>
+      <p class="terakhir">Terakhir dipanggil <b>-</b></p>
+      <div class="bingkai"><ol></ol></div>
+    </section>
+    <section data-tipe="non_racikan">
+      <h2>Obat Non Racikan</h2>
+      <p class="terakhir">Terakhir dipanggil <b>-</b></p>
+      <div class="bingkai"><ol></ol></div>
+    </section>
+  </main>
+  <div id="panggilan" hidden>
+    <i class="sinar"></i>
+    <div id="p-isi"></div>
+  </div>
+  <template id="t-panggilan">
+    <p class="p-tipe"></p>
+    <div class="p-nomor"><i></i><i></i><i></i><p></p></div>
+    <p class="p-nama"></p>
+    <p class="p-pesan"><span class="gelombang"><i></i><i></i><i></i><i></i></span>Mohon ke depan farmasi<span class="gelombang"><i></i><i></i><i></i><i></i></span></p>
+  </template>
+  <button id="izin" hidden>Suara belum aktif. Tekan di sini.</button>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

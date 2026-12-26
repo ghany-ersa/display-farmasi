@@ -1,0 +1,127 @@
+/* Semua ukuran memakai --u: 1 piksel pada layar 1920x1080, membesar sebanding di layar 4K. */
+@font-face {
+  font-family: 'Atkinson Next';
+  src: url('/fonts/atkinson-next.woff2') format('woff2');
+  font-weight: 200 800;
+}
+:root {
+  --u: min(100vw / 1920, 100vh / 1080);
+  --blue: #004068;
+  --tint: #e9f1f6;
+  --text: #0d2433;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  display: flex; flex-direction: column; background: #fff; color: var(--text);
+  font-family: 'Atkinson Next', 'Segoe UI', sans-serif; line-height: 1.15;
+}
+
+header { display: flex; align-items: center; gap: calc(28 * var(--u)); height: calc(116 * var(--u)); padding: 0 calc(40 * var(--u)); }
+header img { height: calc(96 * var(--u)); }
+h1 { font-size: calc(60 * var(--u)); color: var(--blue); }
+#jam { margin-left: auto; font-size: calc(48 * var(--u)); font-variant-numeric: tabular-nums; }
+#status { padding: calc(6 * var(--u)) calc(18 * var(--u)); font-size: calc(30 * var(--u)); font-weight: 700; background: #c40000; color: #fff; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)); background: var(--blue); }
+section { display: flex; flex-direction: column; min-height: 0; background: #fff; }
+h2 { padding: calc(14 * var(--u)) calc(40 * var(--u)); font-size: calc(60 * var(--u)); background: var(--blue); color: #fff; }
+.terakhir {
+  display: flex; align-items: baseline; justify-content: space-between; padding: calc(8 * var(--u)) calc(40 * var(--u));
+  font-size: calc(44 * var(--u)); background: var(--tint); color: var(--blue);
+}
+.terakhir b { font-size: calc(68 * var(--u)); font-variant-numeric: tabular-nums; }
+
+/* Tepat 7 baris per layar, sehingga tidak ada baris terpotong saat daftar diam. */
+.bingkai { flex: 1; min-height: 0; overflow: hidden; container-type: size; }
+ol { list-style: none; will-change: transform; }
+li {
+  display: flex; align-items: center; gap: calc(36 * var(--u)); height: calc(100cqh / 7); padding: 0 calc(40 * var(--u));
+  font-size: calc(68 * var(--u)); border-bottom: 1px solid #c3d2dc; white-space: nowrap;
+}
+li b { flex: none; color: var(--blue); font-variant-numeric: tabular-nums; }
+li span { flex: 1; overflow: hidden; }
+li em { display: inline-block; font-style: normal; }
+/* Sudah dipanggil tetapi belum mengambil obat. */
+li.dipanggil { background: var(--tint); color: #4a6272; }
+li.dipanggil b { color: inherit; }
+li small {
+  flex: none; width: min-content; padding: calc(6 * var(--u)) calc(16 * var(--u)); font-size: calc(32 * var(--u)); font-weight: 700;
+  line-height: 1.1; text-align: center; white-space: normal; background: var(--blue); color: #fff;
+}
+li.kosong { color: #4a6272; font-size: calc(52 * var(--u)); border: 0; }
+
+/* Sinar dari logo RSU, berputar pelan. */
+.sinar { position: absolute; background: url('/brand/sinar.svg') center / contain no-repeat; animation: putar 90s linear infinite; will-change: transform; }
+header { position: relative; overflow: hidden; }
+header > * { position: relative; }
+header .sinar { position: absolute; right: calc(-160 * var(--u)); top: 50%; width: calc(700 * var(--u)); height: calc(700 * var(--u)); margin-top: calc(-350 * var(--u)); opacity: .1; }
+header img { animation: melayang 6s ease-in-out infinite; }
+#status { animation: kedip 2s ease-in-out infinite; }
+
+/* Kilau melintas di judul kolom. */
+h2 { position: relative; overflow: hidden; animation: turun .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+h2::after {
+  content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #ffffff40 50%, transparent 60%);
+  transform: translateX(-100%); animation: kilau 9s ease-in-out infinite;
+}
+section + section h2, section + section h2::after { animation-delay: .4s; }
+.terakhir { perspective: calc(600 * var(--u)); }
+.terakhir b { display: inline-block; }
+
+/* Pasien berikutnya diberi latar yang berdenyut. Teksnya tetap diam agar mudah dibaca. */
+li { position: relative; }
+li:first-child:not(.kosong, .dipanggil)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: #bfe0f3;
+  border-left: calc(16 * var(--u)) solid var(--blue); animation: denyut 2.4s ease-in-out infinite;
+}
+
+#panggilan { position: fixed; inset: 0; overflow: hidden; background: var(--blue); color: #fff; }
+#panggilan .sinar { left: 50%; top: 50%; width: 150vw; height: 150vw; margin: -75vw 0 0 -75vw; opacity: .13; filter: brightness(0) invert(1); animation-duration: 60s; }
+#p-isi {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(28 * var(--u)); padding: calc(50 * var(--u)); text-align: center; isolation: isolate;
+}
+.p-tipe {
+  padding: calc(10 * var(--u)) calc(50 * var(--u)); font-size: calc(96 * var(--u)); font-weight: 700; background: #fff; color: var(--blue);
+  animation: jatuh .8s .3s cubic-bezier(.3, 1.5, .5, 1) backwards;
+}
+.p-nomor { position: relative; font-size: calc(320 * var(--u)); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.p-nomor p { perspective: calc(1400 * var(--u)); animation: napas 2.4s 1.8s ease-in-out infinite; }
+.p-nomor span { display: inline-block; animation: balik .8s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.p-nomor i {
+  position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(900 * var(--u)); height: calc(900 * var(--u)); margin: calc(-450 * var(--u));
+  border: calc(8 * var(--u)) solid #8cc8ec; border-radius: 50%; animation: riak 3.6s 1s ease-out infinite backwards;
+}
+.p-nomor i:nth-child(2) { animation-delay: 2.2s; }
+.p-nomor i:nth-child(3) { animation-delay: 3.4s; }
+.p-nama { position: relative; width: 100%; font-size: calc(140 * var(--u)); font-weight: 700; overflow-wrap: anywhere; }
+.p-nama span { display: inline-block; white-space: pre-wrap; animation: naik .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.p-pesan { position: relative; display: flex; align-items: center; gap: calc(50 * var(--u)); font-size: calc(84 * var(--u)); animation: naik .8s 1.7s cubic-bezier(.2, .8, .2, 1) backwards; }
+
+/* Bergerak hanya selama suara dibacakan. */
+.gelombang { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(84 * var(--u)); }
+.gelombang i { width: calc(12 * var(--u)); height: 100%; background: #ffe08a; transform: scaleY(.15); transition: transform .3s; }
+.bicara .gelombang i { animation: suara .7s ease-in-out infinite alternate; }
+.gelombang i:nth-child(2) { animation-delay: -.5s !important; }
+.gelombang i:nth-child(3) { animation-delay: -.2s !important; }
+.gelombang i:nth-child(4) { animation-delay: -.9s !important; }
+
+@keyframes putar { to { transform: rotate(1turn); } }
+@keyframes melayang { 50% { transform: scale(1.06); } }
+@keyframes kedip { 50% { opacity: .5; } }
+@keyframes turun { from { transform: translateY(-100%); } }
+@keyframes kilau { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes denyut { 50% { opacity: .35; } }
+@keyframes jatuh { from { transform: translateY(-40vh) rotate(-6deg); opacity: 0; } }
+@keyframes balik { from { transform: rotateX(-100deg) translateY(-30%); opacity: 0; } }
+@keyframes napas { 50% { transform: scale(1.05); } }
+@keyframes riak { from { transform: scale(.35); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes naik { from { transform: translateY(80%); opacity: 0; } }
+@keyframes suara { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+
+#izin {
+  position: fixed; right: calc(30 * var(--u)); bottom: calc(30 * var(--u)); padding: calc(20 * var(--u)) calc(36 * var(--u));
+  border: 0; font: 700 calc(38 * var(--u)) 'Atkinson Next', sans-serif; background: #ffe08a; color: var(--text); cursor: pointer;
+}
