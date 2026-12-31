@@ -82,7 +82,7 @@ Antrian hari ini, **sudah berurutan** dari yang akan dipanggil lebih dulu. Jika 
 ```json
 {
   "data": [
-    { "id": 123, "nomor": "R-012", "nama": "SITI AMINAH, NY", "tipe": "racikan", "dipanggil_pada": 0 }
+    { "id": 123, "nomor": "012", "nama": "SITI AMINAH, NY", "tipe": "racikan", "dipanggil_pada": 0 }
   ]
 }
 ```
@@ -90,7 +90,7 @@ Antrian hari ini, **sudah berurutan** dari yang akan dipanggil lebih dulu. Jika 
 | Kolom | Isi |
 |---|---|
 | `id` | Angka, atau teks maksimal 64 karakter berisi huruf, angka, `-`, `_`. Tidak berubah selama antrian berlaku |
-| `nomor` | Teks yang tampil di layar. Angka terakhirnya yang dibacakan: `R-012` dibaca "dua belas" |
+| `nomor` | Teks yang tampil di layar, sama dengan nomor di tiket pasien. Dibacakan tanpa nol di depannya: `012` dibaca "dua belas" |
 | `nama` | Nama pasien. Sebutan seperti `NY`, `TN`, `AN` boleh di belakang setelah koma, atau di depan dengan titik |
 | `tipe` | `racikan` atau `non_racikan` |
 | `no_hp` | Opsional, hanya di detail satu antrian. Dipakai `whatsapp-gateway` untuk pesan terima kasih, tidak pernah ditampilkan di layar |

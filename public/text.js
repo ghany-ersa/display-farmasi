@@ -21,7 +21,7 @@ export function spokenName(name) {
     .trim();
 }
 
-/** R-012 -> 12, so it is read as "dua belas". */
+/** 012 -> 12, so it is read as "dua belas". */
 export const spokenNumber = (number) => {
   const digits = String(number).match(/\d+/g)?.at(-1);
   return digits ? String(Number(digits)) : String(number);

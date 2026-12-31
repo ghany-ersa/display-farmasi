@@ -9,10 +9,10 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 test('call sentence and name titles', () => {
   assert.equal(
-    callSentence({ nomor: 'R-012', nama: 'SITI AMINAH, NY', tipe: 'racikan' }),
+    callSentence({ nomor: '012', nama: 'SITI AMINAH, NY', tipe: 'racikan' }),
     'Panggilan antrian obat racikan, nomor 12, atas nama Nyonya Siti Aminah, mohon ke depan farmasi.',
   );
-  assert.match(callSentence({ nomor: 'N-100', nama: 'Budi', tipe: 'non_racikan' }), /obat non racikan, nomor 100,/);
+  assert.match(callSentence({ nomor: '100', nama: 'Budi', tipe: 'non_racikan' }), /obat non racikan, nomor 100,/);
   for (const [name, expected] of [
     ['An. KEISHA PUTRI', 'Anak Keisha Putri'], ['Hj.NUR HALIMAH', 'Hajah Nur Halimah'],
     ['AN NISA', 'An Nisa'], ['By. NY SITI ROHMAH', 'Bayi Nyonya Siti Rohmah'], ['By. Ny. SITI', 'Bayi Nyonya Siti'],
@@ -58,10 +58,10 @@ test('last called: kept per type after a refresh, forgotten the next day', (t) =
   let now = new Date(2026, 11, 26, 9);
   const create = () => createLastCalled(storage, () => now);
   assert.equal(create().get('racikan'), null);
-  create().set('racikan', 'R-001');
-  create().set('non_racikan', 'N-001');
-  create().set('racikan', 'R-002');
-  assert.deepEqual([create().get('racikan'), create().get('non_racikan')], ['R-002', 'N-001']);
+  create().set('racikan', '001');
+  create().set('non_racikan', '031');
+  create().set('racikan', '002');
+  assert.deepEqual([create().get('racikan'), create().get('non_racikan')], ['002', '031']);
   now = new Date(2026, 11, 27, 0, 1);
   assert.equal(create().get('racikan'), null);
   saved.set('last-called', 'rusak');

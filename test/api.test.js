@@ -34,8 +34,8 @@ test('simulator mengirim event ke Socket Management, API membaca datanya', async
     path: '/api/v1/events', auth: 'Bearer rahasia', channel: 'c', event: 'antrean.dipanggil', data: { antrean_id: 1 },
   });
   const daftar = await (await minta('/api/antrian')).json();
-  assert.equal(daftar.racikan[0].nomor, 'R-002');
-  assert.deepEqual([daftar.racikan.at(-1).nomor, daftar.racikan.at(-1).status], ['R-001', 'dipanggil']);
+  assert.equal(daftar.racikan[0].nomor, '002');
+  assert.deepEqual([daftar.racikan.at(-1).nomor, daftar.racikan.at(-1).status], ['001', 'dipanggil']);
   assert.equal(daftar.non_racikan.length, 30);
   assert.deepEqual(Object.keys(await (await minta('/api/antrian/1')).json()), ['id', 'nomor', 'nama', 'tipe', 'status']);
   assert.equal((await minta('/api/antrian/9999')).status, 404);

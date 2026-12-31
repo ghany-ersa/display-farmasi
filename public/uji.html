@@ -28,7 +28,7 @@
       : 'Tidak ada suara bahasa Indonesia. Pasang paket suara Indonesia di pengaturan sistem.';
     el('coba').onclick = async () => {
       await chime();
-      await speak(callSentence({ nomor: 'R-012', nama: 'SITI AMINAH, NY', tipe: 'racikan' }))
+      await speak(callSentence({ nomor: '012', nama: 'SITI AMINAH, NY', tipe: 'racikan' }))
         .catch((error) => { el('suara').textContent = error.message; });
     };
   </script>

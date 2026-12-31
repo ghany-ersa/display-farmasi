@@ -10,7 +10,7 @@ const NO_HP = '6282164028264';
 const MENUNGGU = 0;
 const DIPANGGIL = 1;
 const SELESAI = 2;
-const AWALAN = { racikan: 'R', non_racikan: 'N' };
+const TIPE = ['racikan', 'non_racikan'];
 
 export function buatAntrianTiruan() {
   let antrian;
@@ -21,7 +21,7 @@ export function buatAntrianTiruan() {
     const urut = antrian.filter((a) => a.tipe === tipe).length + 1;
     antrian.push({
       id: ++idTerakhir,
-      nomor: `${AWALAN[tipe]}-${String(urut).padStart(3, '0')}`,
+      nomor: String(urut).padStart(3, '0'),
       nama: NAMA[idTerakhir % NAMA.length],
       no_hp: NO_HP,
       tipe,
@@ -33,7 +33,7 @@ export function buatAntrianTiruan() {
     antrian = [];
     urutanPanggil = [];
     idTerakhir = 0;
-    for (const tipe of Object.keys(AWALAN)) for (let i = 0; i < jumlah; i++) tambah(tipe);
+    for (const tipe of TIPE) for (let i = 0; i < jumlah; i++) tambah(tipe);
   };
   isi(30);
 
@@ -41,7 +41,7 @@ export function buatAntrianTiruan() {
   const terakhirDipanggil = (tipe) => urutanPanggil.findLast((a) => a.tipe === tipe && a.dipanggil_pada === DIPANGGIL);
 
   return {
-    tipe: Object.keys(AWALAN),
+    tipe: TIPE,
     daftar: () => antrian,
     detail: (id) => antrian.find((a) => a.id === Number(id)),
     isi,
