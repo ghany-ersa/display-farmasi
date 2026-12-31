@@ -18,10 +18,10 @@ export function buatAntrianTiruan() {
   let urutanPanggil; // yang paling akhir dipanggil di belakang; SIMRS tidak menyimpan waktunya
 
   const tambah = (tipe) => {
-    const urut = antrian.filter((a) => a.tipe === tipe).length + 1;
+    idTerakhir++;
     antrian.push({
-      id: ++idTerakhir,
-      nomor: String(urut).padStart(3, '0'),
+      id: idTerakhir,
+      nomor: String(idTerakhir).padStart(3, '0'), // satu urutan untuk racikan dan non racikan
       nama: NAMA[idTerakhir % NAMA.length],
       no_hp: NO_HP,
       tipe,
@@ -33,7 +33,7 @@ export function buatAntrianTiruan() {
     antrian = [];
     urutanPanggil = [];
     idTerakhir = 0;
-    for (const tipe of TIPE) for (let i = 0; i < jumlah; i++) tambah(tipe);
+    for (let i = 0; i < jumlah; i++) TIPE.forEach(tambah);
   };
   isi(30);
 
