@@ -82,7 +82,7 @@ Antrian hari ini, **sudah berurutan** dari yang akan dipanggil lebih dulu. Jika 
 ```json
 {
   "data": [
-    { "id": 123, "nomor": "012", "nama": "SITI AMINAH, NY", "tipe": "racikan", "dipanggil_pada": 0 }
+    { "id": 123, "nomor": "012", "nama": "SITI AMINAH, NY", "tipe": "racikan", "status_layanan_resep": 0 }
   ]
 }
 ```
@@ -94,7 +94,7 @@ Antrian hari ini, **sudah berurutan** dari yang akan dipanggil lebih dulu. Jika 
 | `nama` | Nama pasien. Sebutan seperti `NY`, `TN`, `AN` boleh di belakang setelah koma, atau di depan dengan titik |
 | `tipe` | `racikan` atau `non_racikan` |
 | `no_hp` | Opsional, hanya di detail satu antrian. Dipakai `whatsapp-gateway` untuk pesan terima kasih, tidak pernah ditampilkan di layar |
-| `dipanggil_pada` | `0` menunggu, `1` sudah dipanggil, `2` selesai (obat sudah diserahkan) |
+| `status_layanan_resep` | `0` menunggu, `1` sudah dipanggil, `2` selesai (obat sudah diserahkan) |
 
 Pasien berstatus `2` boleh tidak dikirim. Jangan kirim antrian yang batal. Baris yang tidak valid dilewati dan dicatat di log.
 

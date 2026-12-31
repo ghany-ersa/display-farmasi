@@ -1,6 +1,6 @@
 // Membaca antrian dari API SIMRS. Format yang diharapkan ada di README.md.
 const TIPE = ['racikan', 'non_racikan'];
-const STATUS = ['menunggu', 'dipanggil', 'selesai']; // urutannya sesuai flag dipanggil_pada: 0, 1, 2
+const STATUS = ['menunggu', 'dipanggil', 'selesai']; // urutannya sesuai flag status_layanan_resep: 0, 1, 2
 const BATAS_MS = 4000; // lebih pendek dari batas tunggu halaman TV (5 detik)
 
 /** Jika nama kolom API berbeda dari kontrak, cukup ubah di sini. */
@@ -9,7 +9,7 @@ const petakan = (baris) => ({
   nomor: baris.nomor,
   nama: baris.nama,
   tipe: baris.tipe,
-  status: STATUS[baris.dipanggil_pada],
+  status: STATUS[baris.status_layanan_resep],
 });
 
 const teksIsi = (nilai) => typeof nilai === 'string' && nilai.trim() !== '';
@@ -23,7 +23,7 @@ function baca(baris) {
     !teksIsi(antri.nomor) && 'nomor',
     !teksIsi(antri.nama) && 'nama',
     !TIPE.includes(antri.tipe) && 'tipe',
-    !STATUS.includes(antri.status) && 'dipanggil_pada',
+    !STATUS.includes(antri.status) && 'status_layanan_resep',
   ].filter(Boolean);
   if (!salah.length) return antri;
   console.error(`API SIMRS: antrian ${antri.id ?? '?'} dilewati, kolom tidak valid: ${salah.join(', ')}`);

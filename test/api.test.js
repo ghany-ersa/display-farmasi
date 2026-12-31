@@ -65,8 +65,8 @@ test('menyajikan halaman display, hanya menerima GET, dan tidak bisa dibaca dari
 });
 
 test('sumber SIMRS: memetakan data, melewati baris rusak, dan melaporkan gangguan', async (t) => {
-  const baris = (id, tipe, dipanggil_pada) =>
-    ({ id, nomor: `X-${id}`, nama: `Pasien ${id}`, tipe, dipanggil_pada, no_rm: 'RAHASIA' });
+  const baris = (id, tipe, status_layanan_resep) =>
+    ({ id, nomor: `X-${id}`, nama: `Pasien ${id}`, tipe, status_layanan_resep, no_rm: 'RAHASIA' });
   const data = [
     baris(4, 'racikan', 1), baris(3, 'racikan', 0), baris(1, 'racikan', '0'), baris(5, 'racikan', 2),
     baris(6, 'racikan', 3), baris(7, 'lain', 0), null,

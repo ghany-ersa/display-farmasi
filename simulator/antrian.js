@@ -6,7 +6,7 @@ const NAMA = [
 ];
 // Semua pasien tiruan memakai nomor ini, supaya pesan WhatsApp saat uji coba tidak sampai ke orang lain.
 const NO_HP = '6282164028264';
-// Isi kolom dipanggil_pada.
+// Isi kolom status_layanan_resep.
 const MENUNGGU = 0;
 const DIPANGGIL = 1;
 const SELESAI = 2;
@@ -25,7 +25,7 @@ export function buatAntrianTiruan() {
       nama: NAMA[idTerakhir % NAMA.length],
       no_hp: NO_HP,
       tipe,
-      dipanggil_pada: MENUNGGU,
+      status_layanan_resep: MENUNGGU,
     });
     return idTerakhir;
   };
@@ -38,7 +38,7 @@ export function buatAntrianTiruan() {
   isi(30);
 
   /** Pasien yang paling akhir dipanggil dan belum selesai. */
-  const terakhirDipanggil = (tipe) => urutanPanggil.findLast((a) => a.tipe === tipe && a.dipanggil_pada === DIPANGGIL);
+  const terakhirDipanggil = (tipe) => urutanPanggil.findLast((a) => a.tipe === tipe && a.status_layanan_resep === DIPANGGIL);
 
   return {
     tipe: TIPE,
@@ -48,9 +48,9 @@ export function buatAntrianTiruan() {
     tambah,
     /** Mengembalikan id pasien yang dipanggil, atau null jika tidak ada. */
     panggil: (tipe, ulang) => {
-      const antri = ulang ? terakhirDipanggil(tipe) : antrian.find((a) => a.tipe === tipe && a.dipanggil_pada === MENUNGGU);
+      const antri = ulang ? terakhirDipanggil(tipe) : antrian.find((a) => a.tipe === tipe && a.status_layanan_resep === MENUNGGU);
       if (!antri) return null;
-      antri.dipanggil_pada = DIPANGGIL;
+      antri.status_layanan_resep = DIPANGGIL;
       if (!ulang) urutanPanggil.push(antri);
       return antri.id;
     },
@@ -58,7 +58,7 @@ export function buatAntrianTiruan() {
     selesai: (tipe) => {
       const antri = terakhirDipanggil(tipe);
       if (!antri) return null;
-      antri.dipanggil_pada = SELESAI;
+      antri.status_layanan_resep = SELESAI;
       return antri.id;
     },
   };
