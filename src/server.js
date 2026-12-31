@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { buatPemeriksaIp } from './ip.js';
 
-const LOKAL = ['127.0.0.1', '::1'];
 const HALAMAN = fileURLToPath(new URL('../public', import.meta.url));
 
 /**
@@ -17,10 +17,10 @@ export function buatServer({ sumber, ipDiizinkan = [], socket = {} }) {
   web.disable('x-powered-by');
 
   // Data memuat nama pasien, jadi hanya komputer terdaftar yang boleh membacanya.
-  const boleh = new Set([...LOKAL, ...ipDiizinkan]);
+  const boleh = buatPemeriksaIp(ipDiizinkan);
   web.use((req, res, next) => {
     const ip = (req.socket.remoteAddress ?? '').replace(/^::ffff:/, '');
-    if (boleh.has(ip)) return next();
+    if (boleh(ip)) return next();
     console.warn(`Ditolak: ${ip}. Tambahkan ke ALLOWED_IPS jika ini komputer display.`);
     res.status(403).type('text').send(`Komputer ini (${ip}) belum diizinkan membaca data antrian.`);
   });

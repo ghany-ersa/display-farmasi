@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import test from 'node:test';
+import { buatPemeriksaIp } from '../src/ip.js';
 import { buatServer } from '../src/server.js';
 import { buatSumberSimrs } from '../src/sumber/simrs.js';
 
@@ -32,6 +33,17 @@ test('pengaturan socket untuk halaman berasal dari server, dan secret aplikasi d
   const { default: config } = await import(`data:text/javascript,${encodeURIComponent(await res.text())}`);
   assert.deepEqual(config, { socketUrl: 'http://socket:8200', channel: 'antrean:farmasi', key: 'pub_uji' });
   assert.throws(() => buatServer({ sumber: {}, socket: { ...socket, key: 'secret-aplikasi' } }), /pub_/);
+});
+
+test('ALLOWED_IPS: IP, rentang jaringan, atau semua', () => {
+  const uji = (daftar, ...ip) => ip.map(buatPemeriksaIp(daftar));
+  assert.deepEqual(uji([], '127.0.0.1', '::1', '192.168.1.50', ''), [true, true, false, false]);
+  assert.deepEqual(uji(['192.168.1.50'], '192.168.1.50', '192.168.1.51', '127.0.0.1'), [true, false, true]);
+  assert.deepEqual(uji(['192.168.0.0/16', 'fd00::/8'], '192.168.211.35', '192.169.0.1', 'fd12::1', '8.8.8.8'), [true, false, true, false]);
+  assert.deepEqual(uji(['*'], '8.8.8.8', '2001:db8::1'), [true, true]);
+  for (const salah of ['192.168.1', '192.168.0.0/', '192.168.0.0/33', '192.168.0.0/16/1', '192.168.*', 'tv']) {
+    assert.throws(() => buatPemeriksaIp([salah]), /ALLOWED_IPS tidak valid/, salah);
+  }
 });
 
 test('sumber SIMRS: memetakan data, melewati baris rusak, dan melaporkan gangguan', async (t) => {

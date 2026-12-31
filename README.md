@@ -34,7 +34,7 @@ Butuh Node.js 22.18+ dan Socket Management yang sudah berjalan.
 | Variabel `.env` | Isi |
 |---|---|
 | `PORT` | Bawaan `8205` |
-| `ALLOWED_IPS` | IP komputer yang boleh membuka display, dipisah koma. Kosong berarti hanya komputer ini |
+| `ALLOWED_IPS` | Komputer yang boleh membuka display, dipisah koma: IP (`192.168.1.50`), rentang jaringan (`192.168.0.0/16`), atau `*` untuk semua. Kosong berarti hanya komputer ini |
 | `SIMRS_API_URL` | Alamat dasar API SIMRS. Bawaan `.env.example` mengarah ke [api-gateway](../api-gateway/README.md) |
 | `SIMRS_API_TOKEN` | Secret aplikasi dari portal api-gateway, dengan izin `antrian-farmasi.daftar` dan `antrian-farmasi.detail`. Tulis di dalam tanda kutip karena mengandung `\|` |
 | `SOCKET_URL` | Alamat Socket Management yang bisa diakses dari TV. Bawaan `http://localhost:8200` |
@@ -49,7 +49,7 @@ Nilai `SOCKET_*` dikirim ke halaman lewat `/config.js`, jadi tetap terlihat di b
 
 Disarankan memakai mini PC Windows dengan Chrome, karena browser bawaan smart TV belum tentu mendukung suara.
 
-1. Isi `ALLOWED_IPS` dengan IP komputer TV.
+1. Isi `ALLOWED_IPS` dengan IP komputer TV atau rentang jaringan RS.
 2. Isi `SOCKET_URL` dengan alamat yang bisa diakses dari TV, bukan `localhost`.
 3. Di portal Socket Management, isi **Batasi alamat web** dengan alamat halaman display.
 4. Pasang paket suara bahasa Indonesia, lalu uji di `/uji.html`.
@@ -121,6 +121,7 @@ Hanya bisa dibaca dari komputer di `ALLOWED_IPS`, karena berisi nama pasien.
 ```
 src/
   index.js, server.js     halaman display, API, pembatasan IP, dan /config.js dari .env
+  ip.js                   memeriksa ALLOWED_IPS
   sumber/simrs.js         membaca dan memeriksa data dari API SIMRS
 public/
   app.js                  titik masuk halaman
