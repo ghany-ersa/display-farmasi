@@ -45,6 +45,17 @@ Setelah mengubah `.env`, jalankan ulang server lalu muat ulang halaman di TV.
 
 Nilai `SOCKET_*` dikirim ke halaman lewat `/config.js`, jadi tetap terlihat di browser. Kunci browser memang aman untuk itu karena hanya bisa menerima event. Server menolak berjalan jika isinya bukan kunci `pub_`.
 
+## Mencoba tanpa SIMRS
+
+Simulator menyediakan data contoh dan tombol untuk memanggil pasien. Hanya bisa dibuka dari komputer yang menjalankannya.
+
+1. Di portal Socket Management, daftarkan aplikasi `simulator-simrs` dengan peran **Hanya mengirim event** dan channel `antrean:farmasi`.
+2. Jalankan `cp simulator/.env.example simulator/.env`, lalu isi `SOCKET_APP_SECRET` dengan secret aplikasi itu.
+3. Di `.env`, isi `SIMRS_API_URL=http://localhost:8204/api`.
+4. Jalankan `npm run simulator`, lalu buka http://localhost:8204.
+
+Layar TV tidak memberi tanda bahwa datanya contoh. Pastikan `SIMRS_API_URL` diganti saat pemasangan.
+
 ## Memasang di TV
 
 Disarankan memakai mini PC Windows dengan Chrome, karena browser bawaan smart TV belum tentu mendukung suara.
@@ -130,6 +141,7 @@ public/
   sound.js, text.js       bel, suara, dan kalimat panggilan
   socket.js               sambungan ke Socket Management
   uji.html                uji suara di perangkat TV
+simulator/                SIMRS tiruan untuk pengembangan
 test/
 ```
 
