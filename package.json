@@ -8,7 +8,6 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
     "dev": "node --watch --env-file-if-exists=.env src/index.js",
-    "simulator": "node --env-file-if-exists=simulator/.env simulator/index.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

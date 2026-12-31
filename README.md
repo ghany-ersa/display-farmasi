@@ -26,37 +26,31 @@ Butuh Node.js 22.18+ dan Socket Management yang sudah berjalan.
    ```bash
    npm install
    cp .env.example .env
-   cp config.example.js public/config.js
    ```
 
-3. Isi `public/config.js` dengan alamat Socket Management dan kunci browser (berawalan `pub_`) dari portal.
+3. Di `.env`, isi `SOCKET_URL` dengan alamat Socket Management dan `SOCKET_BROWSER_KEY` dengan kunci browser (berawalan `pub_`) dari portal.
 4. Jalankan `npm start`, lalu buka http://localhost:8205.
 
 | Variabel `.env` | Isi |
 |---|---|
 | `PORT` | Bawaan `8205` |
 | `ALLOWED_IPS` | IP komputer yang boleh membuka display, dipisah koma. Kosong berarti hanya komputer ini |
-| `SIMRS_API_URL` | Alamat dasar API SIMRS. Bawaan `.env.example` mengarah ke simulator |
-| `SIMRS_API_TOKEN` | Token baca dari tim SIMRS |
+| `SIMRS_API_URL` | Alamat dasar API SIMRS. Bawaan `.env.example` mengarah ke [api-gateway](../api-gateway/README.md) |
+| `SIMRS_API_TOKEN` | Secret aplikasi dari portal api-gateway, dengan izin `antrian-farmasi.daftar` dan `antrian-farmasi.detail`. Tulis di dalam tanda kutip karena mengandung `\|` |
+| `SOCKET_URL` | Alamat Socket Management yang bisa diakses dari TV. Bawaan `http://localhost:8200` |
+| `SOCKET_CHANNEL` | Bawaan `antrean:farmasi` |
+| `SOCKET_BROWSER_KEY` | Kunci browser aplikasi `display-farmasi`, berawalan `pub_` |
 
-Isi `public/config.js` terlihat di browser, jadi jangan menaruh secret atau token di sana.
+Setelah mengubah `.env`, jalankan ulang server lalu muat ulang halaman di TV.
 
-## Mencoba tanpa SIMRS
-
-Simulator menyediakan data contoh dan tombol untuk memanggil pasien. Hanya bisa dibuka dari komputer yang menjalankannya.
-
-1. Di portal Socket Management, daftarkan aplikasi `simulator-simrs` dengan peran **Hanya mengirim event** dan channel `antrean:farmasi`.
-2. Jalankan `cp simulator/.env.example simulator/.env`, lalu isi `SOCKET_APP_SECRET` dengan secret aplikasi itu.
-3. Jalankan `npm run simulator`, lalu buka http://localhost:8204.
-
-Layar TV tidak memberi tanda bahwa datanya contoh. Pastikan `SIMRS_API_URL` diganti saat pemasangan.
+Nilai `SOCKET_*` dikirim ke halaman lewat `/config.js`, jadi tetap terlihat di browser. Kunci browser memang aman untuk itu karena hanya bisa menerima event. Server menolak berjalan jika isinya bukan kunci `pub_`.
 
 ## Memasang di TV
 
 Disarankan memakai mini PC Windows dengan Chrome, karena browser bawaan smart TV belum tentu mendukung suara.
 
 1. Isi `ALLOWED_IPS` dengan IP komputer TV.
-2. Isi `socketUrl` di `public/config.js` dengan alamat yang bisa diakses dari TV, bukan `localhost`.
+2. Isi `SOCKET_URL` dengan alamat yang bisa diakses dari TV, bukan `localhost`.
 3. Di portal Socket Management, isi **Batasi alamat web** dengan alamat halaman display.
 4. Pasang paket suara bahasa Indonesia, lalu uji di `/uji.html`.
 5. Jalankan Chrome dalam mode kiosk:
@@ -126,17 +120,15 @@ Hanya bisa dibaca dari komputer di `ALLOWED_IPS`, karena berisi nama pasien.
 
 ```
 src/
-  index.js, server.js     halaman display, API, dan pembatasan IP
+  index.js, server.js     halaman display, API, pembatasan IP, dan /config.js dari .env
   sumber/simrs.js         membaca dan memeriksa data dari API SIMRS
 public/
   app.js                  titik masuk halaman
-  config.js               alamat socket, channel, dan kunci browser (tidak di-commit)
   queue-list.js           daftar antrian, bersama column.js, scroll.js, last-called.js
   call-screen.js          layar panggilan, bersama call-queue.js
   sound.js, text.js       bel, suara, dan kalimat panggilan
   socket.js               sambungan ke Socket Management
   uji.html                uji suara di perangkat TV
-simulator/                SIMRS tiruan untuk pengembangan
 test/
 ```
 
